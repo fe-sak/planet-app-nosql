@@ -9,7 +9,6 @@
       </v-card-title>
 
       <v-card-text>
-        <!-- Filters -->
         <v-row class="mb-6">
           <v-col cols="12" md="4">
             <v-text-field
@@ -54,11 +53,11 @@
           </v-col>
         </v-row>
 
-        <!-- Planets Table -->
         <v-data-table
           :headers="headers"
           :items="planets"
           :loading="loading"
+          :items-per-page="10"
           class="elevation-1"
         >
           <template v-slot:item.tipo_planeta="{ item }">
@@ -68,25 +67,34 @@
           </template>
 
           <template v-slot:item.massa_terra="{ item }">
-            {{ formatNumber(item.massa_terra, ' M⊕') }}
+            {{ formatNumber(item.dados_fisicos?.massa_terra, ' M⊕') }}
           </template>
 
           <template v-slot:item.raio_km="{ item }">
-            {{ formatNumber(item.raio_km, ' km') }}
+            {{ formatNumber(item.dados_fisicos?.raio_km, ' km') }}
           </template>
 
-          <template v-slot:item.gravidade_m_s2="{ item }">
-            {{ formatNumber(item.gravidade_m_s2, ' m/s²') }}
+          <template v-slot:item.gravidade="{ item }">
+            {{ formatNumber(item.dados_fisicos?.gravidade, ' m/s²') }}
           </template>
 
           <template v-slot:item.distancia_anos_luz="{ item }">
-            {{ formatDistance(item.distancia_anos_luz) }}
+            {{ formatDistance(item.dados_fisicos?.distancia_anos_luz) }}
           </template>
 
           <template v-slot:loading>
             <v-skeleton-loader type="table-row@10"></v-skeleton-loader>
           </template>
         </v-data-table>
+
+        <v-row v-if="pagination" class="mt-4">
+          <v-col cols="12" class="text-center">
+            <span class="text-caption">
+              Page {{ pagination.page }} of {{ pagination.pages }} 
+              ({{ pagination.total }} planets total)
+            </span>
+          </v-col>
+        </v-row>
       </v-card-text>
     </v-card>
   </v-container>
@@ -98,27 +106,30 @@ import { apiClient } from '../utils/api.js'
 
 const planets = ref([]);
 const loading = ref(false);
+const pagination = ref(null);
 
 const filters = ref({
   search: '',
   minMass: '',
   maxMass: '',
   planetType: '',
+  page: 1
 });
 
 const planetTypes = [
   { title: 'All', value: 'all' },
   { title: 'Gasoso', value: 'gasoso' },
   { title: 'Rochoso', value: 'rochoso' },
+  { title: 'Anão', value: 'anao' },
 ];
 
 const headers = [
   { title: 'Name', key: 'nome', sortable: true },
   { title: 'Type', key: 'tipo_planeta', sortable: true },
-  { title: 'Mass (Earth)', key: 'massa_terra', sortable: true },
-  { title: 'Radius (km)', key: 'raio_km', sortable: true },
-  { title: 'Gravity (m/s²)', key: 'gravidade_m_s2', sortable: true },
-  { title: 'Distance (ly)', key: 'distancia_anos_luz', sortable: true },
+  { title: 'Mass (Earth)', key: 'massa_terra', sortable: false },
+  { title: 'Radius (km)', key: 'raio_km', sortable: false },
+  { title: 'Gravity (m/s²)', key: 'gravidade', sortable: false },
+  { title: 'Distance (ly)', key: 'distancia_anos_luz', sortable: false },
   { title: 'Star', key: 'estrela_nome', sortable: true },
   { title: 'Galaxy', key: 'galaxia_nome', sortable: true },
 ];
@@ -160,10 +171,14 @@ async function fetchPlanets() {
     if (filters.value.minMass) params.append('minMass', filters.value.minMass)
     if (filters.value.maxMass) params.append('maxMass', filters.value.maxMass)
     if (filters.value.planetType) params.append('planetType', filters.value.planetType)
+    if (filters.value.page) params.append('page', filters.value.page)
     
-    planets.value = await apiClient.get(`/planets?${params}`)
+    const response = await apiClient.get(`/planets?${params}`)
+    planets.value = response.data || response
+    pagination.value = response.pagination
   } catch (error) {
     console.error('Error fetching planets:', error)
+    planets.value = []
   } finally {
     loading.value = false
   }
@@ -175,6 +190,7 @@ function resetFilters() {
     minMass: '',
     maxMass: '',
     planetType: '',
+    page: 1
   };
   fetchPlanets();
 }
