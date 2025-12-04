@@ -5,7 +5,7 @@ const getBaseUrl = () => {
   ) {
     return 'http://localhost:3000/api';
   } else {
-    return 'https://your-mongodb-backend.onrender.com/api';
+    return 'https://planet-app-nosql.onrender.com/api';
   }
 };
 
