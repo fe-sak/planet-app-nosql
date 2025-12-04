@@ -1,0 +1,417 @@
+{
+  "database": "astronomia_db",
+  "collections": [
+    {
+      "name": "universes",
+      "description": "Coleção raiz. Universos contêm galáxias.",
+      "docs": [
+        {
+          "_id": "univ_1",
+          "nome": "Universo Observável",
+          "idade_bilhoes_anos": 13.8,
+          "diametro_bilhoes_anos": 93.0
+        },
+        {
+          "_id": "univ_2",
+          "nome": "Universo Paralelo A",
+          "idade_bilhoes_anos": 12.5,
+          "diametro_bilhoes_anos": 85.0
+        },
+        {
+          "_id": "univ_3",
+          "nome": "Universo Paralelo B",
+          "idade_bilhoes_anos": 11.2,
+          "diametro_bilhoes_anos": 78.0
+        },
+        {
+          "_id": "univ_4",
+          "nome": "Universo X",
+          "idade_bilhoes_anos": 14.0,
+          "diametro_bilhoes_anos": 95.0
+        },
+        {
+          "_id": "univ_5",
+          "nome": "Universo Y",
+          "idade_bilhoes_anos": 13.0,
+          "diametro_bilhoes_anos": 90.0
+        }
+      ]
+    },
+    {
+      "name": "galaxies",
+      "description": "Galáxias referenciam Universos. Nebulosas e Buracos Negros são embutidos (embedded) aqui.",
+      "docs": [
+        {
+          "_id": "gal_1",
+          "universo_id": "univ_1",
+          "nome": "Via Láctea",
+          "massa_solar": 1.5e12,
+          "num_estrelas_aprox": 100000000000,
+          "nebulosas": [
+            {
+              "nome": "Nebulosa de Órion",
+              "tipo": "Emissão",
+              "distancia_anos_luz": 1344,
+              "tamanho_anos_luz": 24
+            }
+          ],
+          "buracos_negros": [
+            {
+              "spin": 0.98,
+              "massa_solar": 4300000,
+              "raio_horizonte_evento_km": 12600000
+            }
+          ]
+        },
+        {
+          "_id": "gal_2",
+          "universo_id": "univ_1",
+          "nome": "Andrômeda",
+          "massa_solar": 1.0e12,
+          "num_estrelas_aprox": 80000000000,
+          "nebulosas": [
+            {
+              "nome": "Nebulosa do Caranguejo",
+              "tipo": "Restos de Supernova",
+              "distancia_anos_luz": 6500,
+              "tamanho_anos_luz": 11
+            }
+          ],
+          "buracos_negros": [
+            {
+              "spin": 0.85,
+              "massa_solar": 6500000000,
+              "raio_horizonte_evento_km": 19500000000
+            }
+          ]
+        },
+        {
+          "_id": "gal_3",
+          "universo_id": "univ_1",
+          "nome": "Triângulo",
+          "massa_solar": 0.5e12,
+          "num_estrelas_aprox": 30000000000,
+          "nebulosas": [
+            {
+              "nome": "Nebulosa da Águia",
+              "tipo": "Emissão",
+              "distancia_anos_luz": 7000,
+              "tamanho_anos_luz": 70
+            }
+          ],
+          "buracos_negros": [
+            {
+              "spin": 0.70,
+              "massa_solar": 120000000,
+              "raio_horizonte_evento_km": 360000000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stars",
+      "description": "Estrelas referenciam Galáxias. Tipos espectrais e dados orbitais galácticos são embutidos.",
+      "docs": [
+        {
+          "_id": "star_1",
+          "galaxia_id": "gal_1",
+          "nome": "Sol",
+          "tipo_espectral": "G2V",
+          "dados_fisicos": {
+            "massa_solar": 1.0,
+            "raio_solar": 1.0,
+            "luminosidade": 1.0,
+            "temperatura_k": 5778,
+            "idade_milhoes_anos": 4600
+          },
+          "orbita_na_galaxia": {
+            "raio_km": 149600000,
+            "periodo_dias": 365.25,
+            "excentricidade": 0.017
+          }
+        },
+        {
+          "_id": "star_2",
+          "galaxia_id": "gal_1",
+          "nome": "Sirius",
+          "dados_fisicos": {
+            "massa_solar": 2.02,
+            "raio_solar": 1.71,
+            "luminosidade": 25.4,
+            "temperatura_k": 9940,
+            "idade_milhoes_anos": 242
+          },
+          "orbita_na_galaxia": {
+            "raio_km": 108200000,
+            "periodo_dias": 224.7,
+            "excentricidade": 0.007
+          }
+        },
+        {
+          "_id": "star_3",
+          "galaxia_id": "gal_1",
+          "nome": "Betelgeuse",
+          "tipo_espectral": "M1-2 Ia-ab",
+          "dados_fisicos": {
+            "massa_solar": 47.6,
+            "raio_solar": 887,
+            "luminosidade": 126000,
+            "temperatura_k": 3500,
+            "idade_milhoes_anos": 10000
+          },
+          "orbita_na_galaxia": {
+            "raio_km": 227900000,
+            "periodo_dias": 687,
+            "excentricidade": 0.093
+          }
+        },
+        {
+          "_id": "star_4",
+          "galaxia_id": "gal_2",
+          "nome": "Rigel",
+          "dados_fisicos": {
+            "massa_solar": 21.0,
+            "raio_solar": 78.9,
+            "luminosidade": 120000,
+            "temperatura_k": 12100,
+            "idade_milhoes_anos": 800
+          },
+          "orbita_na_galaxia": {
+            "raio_km": 778500000,
+            "periodo_dias": 4331,
+            "excentricidade": 0.049
+          }
+        }
+      ]
+    },
+    {
+      "name": "planets",
+      "description": "Planetas contêm arrays de Satélites, Composições e os dados específicos (Rochoso/Gasoso/Anão) embutidos.",
+      "docs": [
+        {
+          "_id": "plan_1",
+          "estrela_id": "star_1",
+          "nome": "Terra",
+          "dados_fisicos": {
+            "massa_terra": 1.0,
+            "raio_km": 6371,
+            "gravidade": 9.81,
+            "distancia_anos_luz": 0
+          },
+          "dados_rochoso": {
+            "topografia": "Montanhas e oceanos",
+            "vulcanismo": "Moderado",
+            "temperatura_superficie": 288,
+            "presenca_agua_liquida": true,
+            "campo_magnetico": 31
+          },
+          "composicao_atmosfera": [
+            "Nitrogênio e Oxigênio"
+          ],
+          "composicao_crosta": [
+            "Silicatos"
+          ],
+          "satelites": [
+            {
+              "nome": "Lua",
+              "tipo": "Natural",
+              "dados_fisicos": {
+                "massa_terra": 0.0123,
+                "raio_km": 1737.1,
+                "periodo_horas": 655.72,
+                "descricao": "Satélite natural da Terra"
+              },
+              "satelites_artificiais_orbitando": [
+                {
+                  "nome": "Sat Artificial (Lua)",
+                  "objetivo": "Observação terrestre",
+                  "status": "Ativo",
+                  "responsavel": "NASA"
+                },
+                {
+                  "nome": "Sat Artificial (Lua)",
+                  "objetivo": "Comunicação",
+                  "status": "Inativo",
+                  "responsavel": "ESA"
+                }
+              ]
+            }
+          ],
+          "interacoes_asteroides": [
+            {
+              "asteroide_nome": "Ceres",
+              "risco_colisao": false
+            }
+          ]
+        },
+        {
+          "_id": "plan_3",
+          "estrela_id": "star_3",
+          "nome": "Marte",
+          "dados_fisicos": {
+            "massa_terra": 0.11,
+            "raio_km": 3390,
+            "gravidade": 3.71
+          },
+          "dados_rochoso": {
+            "topografia": "Cânions e desertos",
+            "vulcanismo": "Fraco",
+            "presenca_agua_liquida": false
+          },
+          "dados_anao": {
+            "criovulcanismo": "Possível",
+            "albedo": 0.67,
+            "gelo_volatil": true
+          },
+          "observacao": "Documento híbrido: classificado como Rochoso e Anão na origem.",
+          "interacoes_asteroides": [
+            {
+              "asteroide_nome": "Pallas",
+              "risco_colisao": true
+            }
+          ]
+        },
+        {
+          "_id": "plan_4",
+          "estrela_id": "star_4",
+          "nome": "Júpiter",
+          "dados_fisicos": {
+            "massa_terra": 317.8,
+            "raio_km": 69911,
+            "gravidade": 24.79
+          },
+          "dados_gasoso": {
+            "temperatura_atmosfera": 165,
+            "velocidade_ventos": 400
+          },
+          "tempestades": [
+            "Tempestade de poeira"
+          ],
+          "satelites": [
+            {
+              "nome": "Io",
+              "tipo": "Natural",
+              "descricao": "Satélite vulcânico de Júpiter"
+            },
+            {
+              "nome": "Europa",
+              "tipo": "Natural",
+              "descricao": "Possui oceano subterrâneo"
+            },
+            {
+              "nome": "Ganimedes",
+              "tipo": "Natural",
+              "descricao": "Maior satélite do sistema solar"
+            }
+          ],
+          "interacoes_asteroides": [
+            {
+              "asteroide_nome": "Hygiea",
+              "risco_colisao": false
+            }
+          ]
+        },
+        {
+          "_id": "plan_5",
+          "estrela_id": "star_5",
+          "nome": "Saturno",
+          "dados_fisicos": {
+            "massa_terra": 95.2,
+            "raio_km": 58232,
+            "gravidade": 10.44
+          },
+          "dados_gasoso": {
+            "temperatura_atmosfera": 134,
+            "velocidade_ventos": 1800
+          },
+          "satelites": [
+            {
+              "nome": "Titã",
+              "tipo": "Natural",
+              "descricao": "Atmosfera densa de nitrogênio"
+            }
+          ],
+          "interacoes_asteroides": [
+            {
+              "asteroide_nome": "Eros",
+              "risco_colisao": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "constellations",
+      "description": "Armazena referências para estrelas em arrays.",
+      "docs": [
+        {
+          "nome": "Órion",
+          "area_grau2": 594.12,
+          "estrelas_ids": [
+            "star_1"
+          ]
+        },
+        {
+          "nome": "Ursa Maior",
+          "area_grau2": 1279.66,
+          "estrelas_ids": [
+            "star_2"
+          ]
+        },
+        {
+          "nome": "Cassiopeia",
+          "area_grau2": 598.41,
+          "estrelas_ids": [
+            "star_3"
+          ]
+        },
+        {
+          "nome": "Escorpião",
+          "area_grau2": 496.78,
+          "estrelas_ids": [
+            "star_4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "asteroids",
+      "description": "Dados de asteroides e suas composições.",
+      "docs": [
+        {
+          "nome": "Ceres",
+          "classe": "Cinturão Principal",
+          "diametro_km": 939.4,
+          "composicao": [
+            "Carbonáceo"
+          ]
+        },
+        {
+          "nome": "Vesta",
+          "classe": "Cinturão Principal",
+          "diametro_km": 525.4,
+          "composicao": [
+            "Silicatos"
+          ]
+        },
+        {
+          "nome": "Pallas",
+          "classe": "Cinturão Principal",
+          "diametro_km": 512.0,
+          "composicao": [
+            "Metálico"
+          ]
+        },
+        {
+          "nome": "Eros",
+          "classe": "NEA",
+          "diametro_km": 16.8,
+          "composicao": [
+            "Gelo"
+          ]
+        }
+      ]
+    }
+  ]
+}

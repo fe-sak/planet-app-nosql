@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "up": "docker compose up -d",
+    "seed": "docker compose exec app node database/seed-full.js",
+    "down": "docker compose down"
   },
   "dependencies": {
     "express": "^5.1.0",
     "cors": "^2.8.5",
-    "pg": "^8.11.3",
+    "mongodb": "^6.3.0",
     "dotenv": "^17.2.3"
   }
 }
