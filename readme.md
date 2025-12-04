@@ -1,82 +1,88 @@
-# Planet Explorer 🌌
-
-Uma aplicação para explorar planetas, estrelas e galáxias. Desenvolvida com **Node.js** (backend) e **Vue.js** (frontend).
+# Planet Explorer 🌌 Uma aplicação para explorar planetas, estrelas e galáxias. Desenvolvida com **Node.js + MongoDB** (backend) e **Vue.js** (frontend).
 
 ---
 
 ## 📋 Pré-requisitos
 
-* Node.js (versão 18 ou superior)
-* PostgreSQL (local ou Neon)
+* Node.js (versão 20 ou superior)
+* Docker e Docker Compose (para desenvolvimento local)
 * npm ou yarn
 
 ---
 
-## 🗄️ Configuração do Banco de Dados
+## 🗄️ Arquitetura do Sistema
 
-### Opção 1: Neon (PostgreSQL na nuvem - gratuito)
+### Stack Tecnológica
 
-1. Acesse Neon e crie uma conta.
-2. Crie um novo projeto.
-3. Anote a string de conexão fornecida.
+| Componente | Tecnologia |
+|------------|------------|
+| **Backend API** | Node.js + Express + MongoDB Driver |
+| **Banco de Dados** | MongoDB (com Docker para dev, Atlas para produção) |
+| **Frontend** | Vue.js + Vuetify |
+| **Containerização** | Docker + Docker Compose |
+| **Deploy** | Render.com (backend) + MongoDB Atlas (banco de dados) |
 
-### Opção 2: PostgreSQL local
+### Estrutura do Banco de Dados
 
-1. Instale o PostgreSQL em sua máquina.
-2. Crie um banco de dados chamado `planetdb`.
-
-### Executando os Scripts do Banco de Dados
-
-O projeto inclui dois scripts SQL na pasta `backend/database/`:
-
-* `ddl.sql`: Cria todas as tabelas e constraints.
-* `seed.sql`: Insere dados iniciais para teste.
-
-**Passos para executar os scripts:**
-
-1. Crie o banco de dados manualmente (caso não exista).
-2. Execute o script `ddl.sql` no banco de dados para criar a estrutura das tabelas.
-3. Execute o script `seed.sql` no banco de dados para popular o banco com dados iniciais.
-
-**Exemplo de comando para executar os scripts via `psql`:**
-
-```bash
-psql -h localhost -U seu_usuario -d planetdb -f backend/database/ddl.sql
-psql -h localhost -U seu_usuario -d planetdb -f backend/database/seed.sql
+```
+astronomia_db/
+├── universes/          # Universos contêm galáxias
+├── galaxies/           # Galáxias contêm estrelas
+├── stars/              # Estrelas contêm planetas
+├── planets/            # Planetas com dados específicos
+├── constellations/     # Constelações de estrelas
+└── asteroids/          # Dados de asteroides
 ```
 
 ---
 
-## 🚀 Como Executar o Projeto
+## 🚀 Como Executar o Projeto Localmente
 
 ### 1. Clonar o Repositório
 
 ```bash
-git clone https://github.com/yurisakuma/planet-app
-cd planet-app
+git clone https://github.com/fe-sak/planet-app-nosql
+cd planet-app-nosql
 ```
 
-### 2. Configurar e Executar o Backend
+### 2. Configuração do Backend (MongoDB + Node.js)
 
 ```bash
 cd backend
+
+# Instalar dependências
 npm install
+
+# Configurar variáveis de ambiente
+cp .env.example .env
+# Edite o .env com suas configurações
 ```
 
-Crie um arquivo `.env` com as variáveis abaixo (exemplo):
-
-```env
-DATABASE_URL=sua_string_de_conexao_postgresql
-PORT=3001
-```
+### 3. Iniciar com Docker Compose (Recomendado)
 
 ```bash
+# Iniciar todos os serviços (MongoDB + API + MongoDB Express)
+npm run up
+
+# Semear o banco de dados com dados iniciais
+npm run seed
+
+# Ver logs da aplicação
+npm run logs
+```
+
+### 4. Alternativa: Executar sem Docker
+
+```bash
+# Pré-requisito: MongoDB rodando localmente
+mongod --dbpath ./data/db
+
+# Em outro terminal, iniciar o backend
+cd backend
 npm run dev
 ```
 
-O backend estará disponível em `http://localhost:3001`.
-
-### 3. Configurar e Executar o Frontend
+### 5. Configurar e Executar o Frontend
 
 ```bash
 cd frontend
@@ -84,35 +90,30 @@ npm install
 npm run dev
 ```
 
-O frontend estará disponível em `http://localhost:3000`.
+---
+
+## 🌐 Acessos Locais
+
+| Serviço | URL | Credenciais |
+|---------|-----|-------------|
+| **Backend API** | http://localhost:3000 | - |
+| **MongoDB Express** | http://localhost:8081 | admin / admin123 |
+| **Frontend** | http://localhost:5173 | - |
+| **MongoDB** | mongodb://localhost:27017 | - |
 
 ---
 
-## 🎯 Funcionalidades
+## 📊 Dados Iniciais (Seed)
 
-* **Listar Planetas:** Visualize todos os planetas com filtros avançados.
-* **Adicionar Planetas:** Formulário com validação para cadastrar novos planetas.
-* **Filtros:** Pesquisa por nome, filtro por massa e tipo de planeta.
+O projeto inclui dados de exemplo:
 
----
-
-## 🛠️ Comandos Úteis
-
-**Backend**
-
-```bash
-npm run dev
-npm start
-```
-
-**Frontend**
-
-```bash
-npm run dev
-npm run build
-npm run preview
-```
+- **5 Universos** (incluindo Universo Observável)
+- **3 Galáxias** (Via Láctea, Andrômeda, Triângulo)
+- **4 Estrelas** (Sol, Sirius, Betelgeuse, Rigel)
+- **4 Planetas** (Terra, Marte, Júpiter, Saturno)
+- **4 Constelações** (Órion, Ursa Maior, etc.)
+- **4 Asteroides** (Ceres, Vesta, Pallas, Eros)
 
 ---
 
-Desenvolvido para fins educacionais 🎓
+Desenvolvido para fins educacionais 🎓✨
